@@ -2,13 +2,13 @@
   "_type": "export",
   "__export_format": 4,
   "__export_date": "2026-12-03T00:00:00.000Z",
-  "__export_source": "insomnia.desktop.app:v10.0.0",
+  "__export_source": "insomnia.desktop.app",
   "resources": [
     {
       "_id": "wrk_littlelemon",
       "_type": "workspace",
       "name": "Little Lemon Restaurant API",
-      "description": "Coursera Django REST Framework capstone API requests.",
+      "description": "Coursera Django REST Framework capstone requests.",
       "scope": "collection"
     },
     {
@@ -21,18 +21,20 @@
         "token": "PASTE_TOKEN_HERE"
       },
       "dataPropertyOrder": {
-        "&": ["base_url", "token"]
+        "&": [
+          "base_url",
+          "token"
+        ]
       },
       "color": null,
       "isPrivate": false,
-      " metaSortKey": 1
+      "metaSortKey": 1
     },
     {
       "_id": "fld_auth",
       "_type": "request_group",
       "parentId": "wrk_littlelemon",
       "name": "Authentication",
-      "description": "Register a user or obtain an API token.",
       "environment": {},
       "metaSortKey": 1
     },
@@ -42,12 +44,17 @@
       "parentId": "fld_auth",
       "name": "Register user",
       "method": "POST",
-      "url": "{{ _.base_url }}/api/register/",
+      "url": "http://127.0.0.1:8000/api/register/",
       "body": {
         "mimeType": "application/json",
         "text": "{\n  \"username\": \"lemon_guest\",\n  \"email\": \"guest@example.com\",\n  \"password\": \"P!neappleSaffron2026Lime\"\n}"
       },
-      "headers": [{"name": "Content-Type", "value": "application/json"}],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
       "authentication": {},
       "parameters": [],
       "metaSortKey": 1
@@ -58,12 +65,17 @@
       "parentId": "fld_auth",
       "name": "Get token",
       "method": "POST",
-      "url": "{{ _.base_url }}/api/token/",
+      "url": "http://127.0.0.1:8000/api/token/",
       "body": {
         "mimeType": "application/json",
         "text": "{\n  \"username\": \"lemon_guest\",\n  \"password\": \"P!neappleSaffron2026Lime\"\n}"
       },
-      "headers": [{"name": "Content-Type", "value": "application/json"}],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
       "authentication": {},
       "parameters": [],
       "metaSortKey": 2
@@ -73,7 +85,6 @@
       "_type": "request_group",
       "parentId": "wrk_littlelemon",
       "name": "Menu",
-      "description": "List and manage menu items.",
       "environment": {},
       "metaSortKey": 2
     },
@@ -83,7 +94,7 @@
       "parentId": "fld_menu",
       "name": "List menu",
       "method": "GET",
-      "url": "{{ _.base_url }}/api/menu/",
+      "url": "http://127.0.0.1:8000/api/menu/",
       "headers": [],
       "authentication": {},
       "parameters": [],
@@ -93,24 +104,74 @@
       "_id": "req_menu_create",
       "_type": "request",
       "parentId": "fld_menu",
-      "name": "Create menu item (token required)",
+      "name": "Create menu item",
       "method": "POST",
-      "url": "{{ _.base_url }}/api/menu/",
+      "url": "http://127.0.0.1:8000/api/menu/",
       "body": {
         "mimeType": "application/json",
         "text": "{\n  \"title\": \"Greek salad\",\n  \"description\": \"Fresh vegetables and feta.\",\n  \"price\": \"12.50\",\n  \"inventory\": 20,\n  \"category\": \"Salads\"\n}"
       },
-      "headers": [{"name": "Content-Type", "value": "application/json"}],
-      "authentication": {"type": "bearer", "token": "{{ _.token }}"},
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Token PASTE_TOKEN_HERE"
+        }
+      ],
+      "authentication": {},
       "parameters": [],
       "metaSortKey": 2
+    },
+    {
+      "_id": "req_menu_update",
+      "_type": "request",
+      "parentId": "fld_menu",
+      "name": "Update menu item (replace ID)",
+      "method": "PUT",
+      "url": "http://127.0.0.1:8000/api/menu/1/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"title\": \"Greek salad\",\n  \"description\": \"Fresh vegetables and feta.\",\n  \"price\": \"13.00\",\n  \"inventory\": 18,\n  \"category\": \"Salads\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Token PASTE_TOKEN_HERE"
+        }
+      ],
+      "authentication": {},
+      "parameters": [],
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_menu_delete",
+      "_type": "request",
+      "parentId": "fld_menu",
+      "name": "Delete menu item (replace ID)",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:8000/api/menu/1/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Token PASTE_TOKEN_HERE"
+        }
+      ],
+      "authentication": {},
+      "parameters": [],
+      "metaSortKey": 4
     },
     {
       "_id": "fld_bookings",
       "_type": "request_group",
       "parentId": "wrk_littlelemon",
       "name": "Table bookings",
-      "description": "All booking requests require a token. Replace :id with a booking ID.",
       "environment": {},
       "metaSortKey": 3
     },
@@ -120,9 +181,14 @@
       "parentId": "fld_bookings",
       "name": "List my bookings",
       "method": "GET",
-      "url": "{{ _.base_url }}/api/booking/",
-      "headers": [],
-      "authentication": {"type": "bearer", "token": "{{ _.token }}"},
+      "url": "http://127.0.0.1:8000/api/booking/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Token PASTE_TOKEN_HERE"
+        }
+      ],
+      "authentication": {},
       "parameters": [],
       "metaSortKey": 1
     },
@@ -132,15 +198,66 @@
       "parentId": "fld_bookings",
       "name": "Create booking",
       "method": "POST",
-      "url": "{{ _.base_url }}/api/booking/",
+      "url": "http://127.0.0.1:8000/api/booking/",
       "body": {
         "mimeType": "application/json",
         "text": "{\n  \"name\": \"Alex Morgan\",\n  \"no_of_guests\": 4,\n  \"booking_date\": \"2027-01-15T19:30:00Z\",\n  \"notes\": \"Window table, if available.\"\n}"
       },
-      "headers": [{"name": "Content-Type", "value": "application/json"}],
-      "authentication": {"type": "bearer", "token": "{{ _.token }}"},
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Token PASTE_TOKEN_HERE"
+        }
+      ],
+      "authentication": {},
       "parameters": [],
       "metaSortKey": 2
+    },
+    {
+      "_id": "req_booking_update",
+      "_type": "request",
+      "parentId": "fld_bookings",
+      "name": "Update booking (replace ID)",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8000/api/booking/1/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"no_of_guests\": 5\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Token PASTE_TOKEN_HERE"
+        }
+      ],
+      "authentication": {},
+      "parameters": [],
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_booking_delete",
+      "_type": "request",
+      "parentId": "fld_bookings",
+      "name": "Delete booking (replace ID)",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:8000/api/booking/1/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Token PASTE_TOKEN_HERE"
+        }
+      ],
+      "authentication": {},
+      "parameters": [],
+      "metaSortKey": 4
     }
   ]
 }
