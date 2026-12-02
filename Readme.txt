@@ -59,8 +59,8 @@ INSOMNIA
 --------
 Import insomnia/Little-Lemon-API.json.
 Set base_url to http://127.0.0.1:8000.
-Register a user, copy the token into the token environment variable,
-then test the protected menu-write and booking endpoints.
+Register a user, copy the token, and replace PASTE_TOKEN_HERE in each
+protected request's Authorization header with Token YOUR_TOKEN.
 
 SETUP
 -----
