@@ -142,8 +142,8 @@ The authenticated user is assigned automatically; the API does not allow a clien
 1. Import `insomnia/Little-Lemon-API.json` into Insomnia.
 2. Set `base_url` to `http://127.0.0.1:8000`.
 3. Send **Register user** or **Get token** first.
-4. Copy the returned token into the collection's `token` environment variable.
-5. Test the menu and booking requests. Add more requests using the endpoint table above to exercise item detail, update, and delete routes.
+4. Copy the returned token and replace `PASTE_TOKEN_HERE` in each protected request's `Authorization` header with `Token YOUR_TOKEN`.
+5. Test the menu and booking requests. The collection includes list, create, update, and delete examples.
 
 You can also use the DRF browser at `/api/menu/` or `/api/booking/`, and the login page at `/api-auth/login/`.
 
