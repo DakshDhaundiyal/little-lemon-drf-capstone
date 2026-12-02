@@ -1,0 +1,23 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: little-lemon-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: littlelemon
+      MYSQL_USER: littlelemon
+      MYSQL_PASSWORD: littlelemon_dev_password
+      MYSQL_ROOT_PASSWORD: root_dev_password
+    ports:
+      - "3306:3306"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - little_lemon_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot_dev_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  little_lemon_mysql_data:
